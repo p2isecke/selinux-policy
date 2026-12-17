@@ -83,7 +83,7 @@ domtrans_pattern(sshd_t, sshd_session_exec_t, sshd_session_t)
 ssh_session_dyntransition_to(sshd_net_t)
 
 allow sshd_session_t self:capability { audit_write chown dac_read_search setgid setuid sys_resource };
-allow sshd_session_t self:process { setcurrent setexec setkeycreate setrlimit setsched };
+allow sshd_session_t self:process { setcurrent setexec setkeycreate setpgid setrlimit setsched };
 allow sshd_session_t self:netlink_audit_socket { create nlmsg_relay };
 allow sshd_session_t self:netlink_route_socket { bind create getattr nlmsg_read };
 allow sshd_session_t self:udp_socket { connect create getattr };
@@ -115,6 +115,9 @@ corenet_tcp_connect_all_ports(sshd_session_t)
 files_list_home(sshd_session_t)
 
 fs_getattr_all_fs(sshd_session_t)
+
+# AuthorizedKeysCommand helpers, e.g. EC2 Instance Connect, run ssh-keygen
+ssh_exec_keygen(sshd_session_t)
 
 # connect to a forwarded container runtime socket (e.g. podman.sock)
 files_write_generic_pid_sockets(sshd_session_t)
